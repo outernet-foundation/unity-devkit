@@ -21,6 +21,7 @@ UNITYCI_IMAGE_MODULES: dict[str, str] = {
 PLATFORM_BUILD_TARGETS: dict[str, str] = {
     "AndroidMobile": "Android",
     "MagicLeap2": "Android",
+    "AndroidXR": "Android",
 }
 
 UNITYCI_IMAGE_REVISION = "3"

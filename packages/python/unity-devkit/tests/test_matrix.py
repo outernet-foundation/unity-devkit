@@ -34,6 +34,24 @@ def test_matrix_emits_entries_from_catalog(
     ]
 
 
+def test_matrix_emits_the_androidxr_leg_with_the_android_editor_image(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    write_repository(tmp_path, builds=["AndroidXR"])
+    monkeypatch.chdir(tmp_path)
+
+    matrix.build_matrix()
+
+    legs = json.loads(capsys.readouterr().out)
+    assert legs == [
+        {
+            "project": "tool",
+            "platform": "AndroidXR",
+            "editor-image": "unityci/editor:6000.0.66f1-android-3",
+        }
+    ]
+
+
 def test_matrix_fails_without_builds(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     write_repository(tmp_path)
     monkeypatch.chdir(tmp_path)

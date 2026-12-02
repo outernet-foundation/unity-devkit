@@ -81,6 +81,7 @@ namespace Outernet
             {
                 "AndroidMobile" => Platforms.AndroidMobile(renderPipeline),
                 "MagicLeap2" => Platforms.MagicLeap2(renderPipeline),
+                "AndroidXR" => Platforms.AndroidXR(renderPipeline),
                 _ => throw new BuildFailedException(
                     $"No shared spec for platform '{platformName}' — add a Platforms factory and a Compose arm"
                 ),
