@@ -69,6 +69,7 @@ namespace Outernet
                 OpenXrFeatures = new[]
                 {
                     "UnityEngine.XR.Hands.OpenXR.HandTracking",
+                    "UnityEngine.XR.OpenXR.Features.CompositionLayers.OpenXRCompositionLayersFeature",
                     "UnityEngine.XR.OpenXR.Features.Interactions.HandInteractionProfile",
                     "MagicLeap.OpenXR.Features.MagicLeapFeature",
                     "MagicLeap.OpenXR.Features.MagicLeapRenderingExtensionsFeature",
@@ -98,6 +99,7 @@ namespace Outernet
                 OpenXrFeatures = new[]
                 {
                     "UnityEngine.XR.OpenXR.Features.Android.AndroidXRSupportFeature",
+                    "UnityEngine.XR.OpenXR.Features.CompositionLayers.OpenXRCompositionLayersFeature",
                     "UnityEngine.XR.Hands.OpenXR.HandTracking",
                 },
                 RenderPipeline = renderPipeline,
