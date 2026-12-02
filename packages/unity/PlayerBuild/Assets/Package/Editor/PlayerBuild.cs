@@ -88,6 +88,7 @@ namespace Outernet
             {
                 PlayerSettings.Android.targetArchitectures = platform.Architecture;
                 EditorUserBuildSettings.androidBuildSubtarget = platform.TextureSubtarget;
+                PlayerSettings.Android.applicationEntry = platform.ApplicationEntry;
             }
 
             ApplySigning();

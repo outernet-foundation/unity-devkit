@@ -20,6 +20,7 @@ namespace Outernet
         public GraphicsDeviceType GraphicsApi;
         public AndroidArchitecture Architecture = AndroidArchitecture.ARM64;
         public MobileTextureSubtarget TextureSubtarget = MobileTextureSubtarget.ASTC;
+        public AndroidApplicationEntry ApplicationEntry = AndroidApplicationEntry.Activity;
         public NormalMapEncoding NormalMapEncoding = NormalMapEncoding.DXT5nm;
         public Il2CppCompilerConfiguration DevelopmentIl2Cpp = Il2CppCompilerConfiguration.Debug;
         public ManagedStrippingLevel DevelopmentStripping = ManagedStrippingLevel.Disabled;
@@ -83,6 +84,28 @@ namespace Outernet
                 GraphicsApi = GraphicsDeviceType.Vulkan,
                 Architecture = AndroidArchitecture.X86_64,
                 TextureSubtarget = MobileTextureSubtarget.DXT,
+            };
+        }
+
+        public static Platform AndroidXR(string renderPipeline = "", string[] additionalDefines = null)
+        {
+            return new Platform
+            {
+                Name = "AndroidXR",
+                Target = BuildTarget.Android,
+                XrLoader = "UnityEngine.XR.OpenXR.OpenXRLoader",
+                Defines = "OUTERNET_ANDROID_XR",
+                OpenXrFeatures = new[]
+                {
+                    "UnityEngine.XR.OpenXR.Features.Android.AndroidXRSupportFeature",
+                    "UnityEngine.XR.Hands.OpenXR.HandTracking",
+                },
+                RenderPipeline = renderPipeline,
+                AdditionalDefines = additionalDefines ?? Array.Empty<string>(),
+                GraphicsApi = GraphicsDeviceType.Vulkan,
+                Architecture = AndroidArchitecture.ARM64,
+                TextureSubtarget = MobileTextureSubtarget.ASTC,
+                ApplicationEntry = AndroidApplicationEntry.GameActivity,
             };
         }
     }
