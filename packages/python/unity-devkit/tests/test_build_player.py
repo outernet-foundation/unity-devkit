@@ -182,6 +182,26 @@ def test_platform_without_known_build_target_fails(tmp_path: Path, monkeypatch: 
         player_build.build_player("tool", "SteamDeck")
 
 
+def test_platform_build_targets_carry_the_androidxr_entry() -> None:
+    assert player_build.PLATFORM_BUILD_TARGETS["AndroidXR"] == "Android"
+    assert player_build.PLATFORM_BUILD_TARGETS["AndroidXR"] == player_build.PLATFORM_BUILD_TARGETS["AndroidMobile"]
+    assert player_build.PLATFORM_BUILD_TARGETS["AndroidXR"] == player_build.PLATFORM_BUILD_TARGETS["MagicLeap2"]
+
+
+def test_build_player_resolves_androidxr_through_the_platform_table(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    RECEIVED_SESSIONS.clear()
+    write_repository(tmp_path, PROJECT_SETTINGS, builds=["AndroidXR"])
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(player_build, "run_unity_batchmode", fake_unity_build_producing)
+
+    player_build.build_player("tool", "AndroidXR")
+
+    assert RECEIVED_SESSIONS[0][0] == "-buildTarget Android -executeMethod Outernet.Tool.Entry"
+    assert RECEIVED_SESSIONS[0][1] == {"PLATFORM": "AndroidXR", "DEVELOPMENT": "false"}
+
+
 def test_build_player_environment_carries_the_entry_contract(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     RECEIVED_SESSIONS.clear()
     write_repository(tmp_path, PROJECT_SETTINGS, builds=["AndroidMobile"])
