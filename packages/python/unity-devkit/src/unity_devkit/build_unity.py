@@ -12,10 +12,13 @@ from build_artifact_registry.cache import restore, save
 from build_artifact_registry.setup_oras import install_oras
 from .identity import builds_registry, cache_key, cache_registry
 from .license_restore import restore_or_activate_license
-from .player_build import build_player, resolve_unity_project
+from .player_build import PLATFORM_BUILD_TARGETS, build_player, editor_version, resolve_unity_project
 from .upm_cache import restore_upm_cache, save_upm_cache
 
 app = typer.Typer(add_completion=False, pretty_exceptions_show_locals=False)
+
+GRADLE_CACHE_NAME = "gradle-home"
+GRADLE_CACHE_SCHEMA = "gradle-home-v1"
 
 
 @app.command()
@@ -48,13 +51,18 @@ def build_unity(
     ] = "",
     development: Annotated[bool, typer.Option("--development", help="Development build column")] = False,
 ) -> None:
+    # Resolve the project and derive the run's cache identities
     parsed_pr_number = int(pr_number) if pr_number else None
     derived_cache_key = cache_key(project, platform, parsed_pr_number)
     library_cache_registry = cache_registry(registry)
     builds_namespace = builds_registry(registry)
     project_path = resolve_unity_project(project).path
+    gradle_home = Path.home() / ".gradle"
+    android_build = PLATFORM_BUILD_TARGETS.get(platform) == "Android"
 
+    # If a registry is given
     if registry:
+        # Restore the license, UPM, and library caches
         install_oras()
         restore_or_activate_license(library_cache_registry, license_cache_key or None)
         restore_upm_cache(project_path, library_cache_registry)
@@ -66,6 +74,13 @@ def build_unity(
             fallback_tags=[cache_key(project, platform, None)] if parsed_pr_number is not None else None,
         )
 
+    # If a registry is given and the platform targets Android
+    if registry and android_build:
+        # Restore the Gradle module cache
+        gradle_home.mkdir(parents=True, exist_ok=True)
+        restore(library_cache_registry, GRADLE_CACHE_NAME, gradle_cache_tag(project_path), gradle_home)
+
+    # Build the player and print the artifacts it produced
     artifacts = build_player(
         project,
         platform,
@@ -76,18 +91,29 @@ def build_unity(
     for artifact in artifacts:
         print(f"Built: {artifact}")
 
+    # If no registry is given
     if not registry:
+        # Return without pushing
         return
 
-    # PackageCache (~1.6 GiB) is redundant with the shared UPM cache at ~/.cache/Unity/upm/
+    # Prune the package directory redundant with the UPM cache
     package_cache = project_path / "Library" / "PackageCache"
     if package_cache.exists():
         shutil.rmtree(package_cache)
 
+    # Save the library and UPM caches
     relative_project_path = project_path.relative_to(Path.cwd())
     save(library_cache_registry, "unity-library", derived_cache_key, Path("."), [f"{relative_project_path}/Library/"])
     save_upm_cache(project_path, library_cache_registry)
 
+    # If the platform targets Android and the Gradle module cache is present
+    if android_build and (gradle_home / "caches" / "modules-2").is_dir():
+        # Save the Gradle module cache
+        save(
+            library_cache_registry, GRADLE_CACHE_NAME, gradle_cache_tag(project_path), gradle_home, ["caches/modules-2"]
+        )
+
+    # Stage the built outputs and reports for the builds shelf
     build_directory = project_path / "Build"
     if build_directory.is_dir():
         artifact_directory = Path("/tmp/unity-builds")
@@ -109,12 +135,15 @@ def build_unity(
                 destination = report_directory / report.relative_to(build_directory)
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(report, destination)
-
     artifact_directory = Path("/tmp/unity-builds")
+
+    # If the build produced nothing to push
     if not artifact_directory.is_dir() or not any(artifact_directory.iterdir()):
+        # Stop
         print("No build artifacts to push")
         return
 
+    # Push the outputs and reports to the builds shelf under the cache key and the head commit
     head_sha = bash_output("git rev-parse HEAD").strip()
     tags = (derived_cache_key, f"sha-{head_sha}")
     if platform == "Linux":
@@ -133,7 +162,6 @@ def build_unity(
         )
         for build_tag in tags:
             push_build(builds_namespace, project, platform, build_tag, artifact_directory, paths)
-
         report_directory = Path("/tmp/unity-build-reports")
         if report_directory.is_dir():
             report_paths = sorted(
@@ -143,3 +171,7 @@ def build_unity(
                 push_build(builds_namespace, project, f"{platform}-report", build_tag, report_directory, report_paths)
     repository = build_repository(builds_namespace, project, platform)
     print(f"Pushed build artifacts: {repository} ({', '.join(tags)})")
+
+
+def gradle_cache_tag(project_path: Path) -> str:
+    return f"{GRADLE_CACHE_SCHEMA}-{editor_version(project_path) or 'unknown'}"
