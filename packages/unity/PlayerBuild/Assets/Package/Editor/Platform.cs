@@ -21,6 +21,7 @@ namespace Outernet
         public AndroidArchitecture Architecture = AndroidArchitecture.ARM64;
         public MobileTextureSubtarget TextureSubtarget = MobileTextureSubtarget.ASTC;
         public AndroidApplicationEntry ApplicationEntry = AndroidApplicationEntry.Activity;
+        public bool AndroidLauncherImmersiveHmd;
         public NormalMapEncoding NormalMapEncoding = NormalMapEncoding.DXT5nm;
         public Il2CppCompilerConfiguration DevelopmentIl2Cpp = Il2CppCompilerConfiguration.Debug;
         public ManagedStrippingLevel DevelopmentStripping = ManagedStrippingLevel.Disabled;
@@ -110,6 +111,7 @@ namespace Outernet
                 Architecture = AndroidArchitecture.ARM64,
                 TextureSubtarget = MobileTextureSubtarget.ASTC,
                 ApplicationEntry = AndroidApplicationEntry.GameActivity,
+                AndroidLauncherImmersiveHmd = true,
             };
         }
     }
