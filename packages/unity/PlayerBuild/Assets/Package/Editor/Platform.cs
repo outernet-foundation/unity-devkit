@@ -21,6 +21,7 @@ namespace Outernet
         public AndroidArchitecture Architecture = AndroidArchitecture.ARM64;
         public MobileTextureSubtarget TextureSubtarget = MobileTextureSubtarget.ASTC;
         public AndroidApplicationEntry ApplicationEntry = AndroidApplicationEntry.Activity;
+        public bool AndroidLauncherImmersiveHmd;
         public NormalMapEncoding NormalMapEncoding = NormalMapEncoding.DXT5nm;
         public Il2CppCompilerConfiguration DevelopmentIl2Cpp = Il2CppCompilerConfiguration.Debug;
         public ManagedStrippingLevel DevelopmentStripping = ManagedStrippingLevel.Disabled;
@@ -101,6 +102,8 @@ namespace Outernet
                     "UnityEngine.XR.OpenXR.Features.Android.AndroidXRSupportFeature",
                     "UnityEngine.XR.OpenXR.Features.CompositionLayers.OpenXRCompositionLayersFeature",
                     "UnityEngine.XR.Hands.OpenXR.HandTracking",
+                    "UnityEngine.XR.OpenXR.Features.Interactions.HandInteractionProfile",
+                    "UnityEngine.XR.OpenXR.Features.Android.ARSessionFeature",
                 },
                 RenderPipeline = renderPipeline,
                 AdditionalDefines = additionalDefines ?? Array.Empty<string>(),
@@ -108,6 +111,7 @@ namespace Outernet
                 Architecture = AndroidArchitecture.ARM64,
                 TextureSubtarget = MobileTextureSubtarget.ASTC,
                 ApplicationEntry = AndroidApplicationEntry.GameActivity,
+                AndroidLauncherImmersiveHmd = true,
             };
         }
     }
