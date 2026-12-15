@@ -105,6 +105,7 @@ namespace Outernet
                     "UnityEngine.XR.OpenXR.Features.Interactions.HandInteractionProfile",
                     "UnityEngine.XR.OpenXR.Features.Android.ARSessionFeature",
                     "UnityEngine.XR.OpenXR.Features.Android.OpenXRLifeCycleFeature",
+                    "UnityEngine.XR.Hands.OpenXR.MetaHandTrackingAim",
                 },
                 RenderPipeline = renderPipeline,
                 AdditionalDefines = additionalDefines ?? Array.Empty<string>(),
