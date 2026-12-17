@@ -104,6 +104,7 @@ namespace Outernet
                     "UnityEngine.XR.Hands.OpenXR.HandTracking",
                     "UnityEngine.XR.OpenXR.Features.Interactions.HandInteractionProfile",
                     "UnityEngine.XR.OpenXR.Features.Android.ARSessionFeature",
+                    "UnityEngine.XR.OpenXR.Features.Android.ARCameraFeature",
                     "UnityEngine.XR.OpenXR.Features.Android.OpenXRLifeCycleFeature",
                     "UnityEngine.XR.Hands.OpenXR.MetaHandTrackingAim",
                 },
