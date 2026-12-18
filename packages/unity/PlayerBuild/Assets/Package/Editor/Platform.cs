@@ -80,6 +80,7 @@ namespace Outernet
                     "MagicLeap.OpenXR.Features.Planes.MagicLeapPlanesFeature",
                     "MagicLeap.OpenXR.Features.MagicLeapReferenceSpacesFeature",
                     "MagicLeap.OpenXR.Features.UserCalibration.MagicLeapUserCalibrationFeature",
+                    "Placeframe.Core.MagicLeap.MagicLeapWorldSpaceFeature",
                 },
                 RenderPipeline = renderPipeline,
                 AdditionalDefines = additionalDefines ?? Array.Empty<string>(),
