@@ -135,6 +135,11 @@ namespace Outernet
                         SortedText(effectiveFeatures)
                     );
                 }
+
+                if (platform.OpenXrFeatureSettings.Length > 0)
+                {
+                    OpenXrFeatureSettings.Verify(platform, mismatches);
+                }
             }
 
             if (platform.RenderPipeline.Length > 0)
