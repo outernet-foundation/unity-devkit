@@ -205,6 +205,11 @@ namespace Outernet
                 Debug.Log($"[playerbuild] OpenXR features enabled: {string.Join(", ", enabledFeatures)}");
             }
 
+            if (platform.OpenXrFeatureSettings.Length > 0)
+            {
+                OpenXrFeatureSettings.Apply(platform);
+            }
+
             Debug.Log(
                 $"[playerbuild] XR loader '{platform.XrLoader}' assigned for {platform.TargetGroup} (sweep applied)"
             );

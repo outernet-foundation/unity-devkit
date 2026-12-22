@@ -7,6 +7,13 @@ using UnityEngine.Rendering;
 
 namespace Outernet
 {
+    public sealed class OpenXrFeatureSetting
+    {
+        public string Feature = "";
+        public string Property = "";
+        public string Value = "";
+    }
+
     public sealed class Platform
     {
         public string Name = "";
@@ -15,6 +22,7 @@ namespace Outernet
         public string XrLoader = "";
         public string Defines = "";
         public string[] OpenXrFeatures = Array.Empty<string>();
+        public OpenXrFeatureSetting[] OpenXrFeatureSettings = Array.Empty<OpenXrFeatureSetting>();
         public string RenderPipeline = "";
         public string[] AdditionalDefines = Array.Empty<string>();
         public GraphicsDeviceType GraphicsApi;
@@ -80,6 +88,16 @@ namespace Outernet
                     "MagicLeap.OpenXR.Features.Planes.MagicLeapPlanesFeature",
                     "MagicLeap.OpenXR.Features.MagicLeapReferenceSpacesFeature",
                     "MagicLeap.OpenXR.Features.UserCalibration.MagicLeapUserCalibrationFeature",
+                    "Placeframe.Core.MagicLeap.MagicLeapWorldSpaceFeature",
+                },
+                OpenXrFeatureSettings = new[]
+                {
+                    new OpenXrFeatureSetting
+                    {
+                        Feature = "MagicLeap.OpenXR.Features.MagicLeapFeature",
+                        Property = "EnablePerceptionSnapshots",
+                        Value = "true",
+                    },
                 },
                 RenderPipeline = renderPipeline,
                 AdditionalDefines = additionalDefines ?? Array.Empty<string>(),
